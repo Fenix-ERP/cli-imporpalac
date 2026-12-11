@@ -72,6 +72,7 @@
                                 domain='[("usage","in",["internal",],)]'
                                 required="adjustment_type in ['qty', 'cost_qty']"
                                 readonly="state in ['done', 'confirmed']"
+                                invisible="adjustment_type not in ['qty', 'cost_qty']"
                             />
                         </group>
                         <group>
@@ -105,9 +106,10 @@
                         <page name="Adjustment Lines">
 
                             <field name="line_ids">
-                                <tree editable="bottom" create="1" edit="1" delete="0">
+                                <tree>
                                     <field
                                         name="product_id"
+                                        domain="[('type', '=', 'product')]"
                                         readonly="parent_state in ['done', 'confirmed']"
                                     />
                                     <field name="currency_id" column_invisible="True" />
@@ -121,7 +123,14 @@
                                     />
                                     <field
                                         name="new_qty"
-                                        column_invisible="parent.adjustment_type not in ('qty', 'cost_qty')"
+                                        string="New Quantity"
+                                        column_invisible="parent.adjustment_type != 'qty'"
+                                        readonly="parent_state in ['done', 'confirmed']"
+                                    />
+                                    <field
+                                        name="new_qty"
+                                        string="Moved Quantity"
+                                        column_invisible="parent.adjustment_type != 'cost_qty'"
                                         readonly="parent_state in ['done', 'confirmed']"
                                     />
                                     <field
@@ -134,7 +143,14 @@
                                     />
                                     <field
                                         name="real_cost"
-                                        column_invisible="parent.adjustment_type not in ('cost', 'cost_qty')"
+                                        string="New Cost"
+                                        column_invisible="parent.adjustment_type != 'cost'"
+                                        readonly="parent_state in ['done', 'confirmed']"
+                                    />
+                                    <field
+                                        name="real_cost"
+                                        string="Moved Cost"
+                                        column_invisible="parent.adjustment_type != 'cost_qty'"
                                         readonly="parent_state in ['done', 'confirmed']"
                                     />
                                     <field
@@ -150,6 +166,78 @@
                                     />
 
                                 </tree>
+
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field
+                                                name="product_id"
+                                                domain="[('type', '=', 'product')]"
+                                                readonly="parent_state in ['done', 'confirmed']"
+                                            />
+                                            <field name="currency_id" invisible="1" />
+                                            <field name="parent_state" invisible="1" />
+                                        </group>
+                                        <group>
+                                            <field
+                                                name="system_qty"
+                                                invisible="parent.adjustment_type not in ('qty', 'cost_qty')"
+                                            />
+
+                                            <label
+                                                for="new_qty"
+                                                string="New Quantity"
+                                                invisible="parent.adjustment_type not in ('qty',)"
+                                            />
+
+                                            <label
+                                                for="new_qty"
+                                                string="Moved Quantity"
+                                                invisible="parent.adjustment_type not in ('cost_qty',)"
+                                            />
+
+
+                                            <field
+                                                name="new_qty"
+                                                readonly="parent_state in ['done', 'confirmed']"
+                                                invisible="parent.adjustment_type not in ('qty', 'cost_qty')"
+                                                nolabel="1"
+                                            />
+                                            <field name="product_uom_id" />
+                                        </group>
+                                        <group>
+                                            <field
+                                                name="system_cost"
+                                                invisible="parent.adjustment_type not in ('cost', 'cost_qty')"
+                                            />
+
+                                            <label
+                                                for="real_cost"
+                                                string="New Cost"
+                                                invisible="parent.adjustment_type not in ('cost',) or parent.adjustment_type not in ('cost', 'cost_qty') "
+                                            />
+
+                                            <label
+                                                for="real_cost"
+                                                string="Moved Cost"
+                                                invisible="parent.adjustment_type not in ('cost_qty',) or parent.adjustment_type not in ('cost', 'cost_qty')"
+                                            />
+
+                                            <field
+                                                name="real_cost"
+                                                readonly="parent_state in ['done', 'confirmed']"
+                                                invisible="parent.adjustment_type not in ('cost', 'cost_qty')"
+                                                nolabel="1"
+                                            />
+                                            <field
+                                                name="account_move_ids"
+                                                widget="many2many_tags"
+                                                readonly="1"
+                                            />
+                                        </group>
+                                    </group>
+                                </form>
+
                             </field>
                         </page>
                     </notebook>
