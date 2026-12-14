@@ -1217,6 +1217,26 @@ class FnxInventoryAdjustmentLine(models.Model):
         for line in self:
             line._revalue_cost(raise_if_no_stock=True)
 
+    def _revalue_cost(self, raise_if_no_stock=False):
+        self.ensure_one()
+        diff = self.real_cost - self.system_cost
+        account = self.adjustment_id.company_id.fnx_inventory_adjustment_gain_account_id
+        if diff < 0:
+            account = (
+                self.adjustment_id.company_id.fnx_inventory_adjustment_loss_account_id
+            )
+        wizard = self.env["stock.valuation.layer.revaluation"].create(
+            {
+                "added_value": diff * self.sudo().product_id.qty_available,
+                "reason": self.adjustment_id.reason_id.name,
+                "date": self.adjustment_id.date,
+                "account_id": account.id,
+                "company_id": self.adjustment_id.company_id.id,
+                "product_id": self.product_id.id,
+            }
+        )
+        wizard.action_validate_revaluation()
+
     def _process_qty_cost(self):
         for line in self:
             adj = line.adjustment_id
