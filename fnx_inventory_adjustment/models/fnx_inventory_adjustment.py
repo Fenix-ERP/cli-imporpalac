@@ -181,7 +181,10 @@ class FnxInventoryAdjustment(models.Model):
         for line in self.line_ids:
             product = line.product_id
             label = product.display_name or _("New line")
-            if product.id in seen_products:
+            if line.lot_id:
+                label = "%s (%s)" % (label, line.lot_id.name)
+            seen_key = (product.id, line.lot_id.id)
+            if seen_key in seen_products:
                 errors.append(
                     _(
                         "The product '%(product)s' is already included in the "
@@ -189,7 +192,7 @@ class FnxInventoryAdjustment(models.Model):
                         product=label,
                     )
                 )
-            seen_products.add(product.id)
+            seen_products.add(seen_key)
 
             if line.new_qty < 0:
                 errors.append(
@@ -216,21 +219,27 @@ class FnxInventoryAdjustment(models.Model):
                 )
 
             qty_var = line.new_qty - line.system_qty
-            if (
-                qty_adjustment
-                and product.tracking != "none"
-                and not float_is_zero(
-                    qty_var, precision_rounding=product.uom_id.rounding
-                )
+            if qty_adjustment and not float_is_zero(
+                qty_var, precision_rounding=product.uom_id.rounding
             ):
-                errors.append(
-                    _(
-                        "Product '%(product)s' is tracked by lot or serial "
-                        "number. Adjust its quantity from Inventory > "
-                        "Operations > Physical Inventory.",
-                        product=label,
+                if product.tracking == "serial":
+                    errors.append(
+                        _(
+                            "Product '%(product)s' is tracked by serial "
+                            "number. Adjust its quantity from Inventory > "
+                            "Operations > Physical Inventory.",
+                            product=label,
+                        )
                     )
-                )
+                elif product.tracking == "lot" and not line.lot_id:
+                    errors.append(
+                        _(
+                            "Product '%(product)s' is tracked by lot. "
+                            "Select a lot for the line or add the 'Lot' "
+                            "column in the Excel template.",
+                            product=label,
+                        )
+                    )
 
             if not for_processing or not cost_adjustment:
                 continue
@@ -334,6 +343,9 @@ class FnxInventoryAdjustment(models.Model):
                     _("New Cost"),
                 )
                 header.append(
+                    _("Lot (tracked products only)"),
+                )
+                header.append(
                     _("Adjustment Type"),
                 )
 
@@ -344,9 +356,10 @@ class FnxInventoryAdjustment(models.Model):
                         "new_qty",
                         "system_cost",
                         "real_cost",
+                        "lot_name",
                     ]
                     if record.line_ids
-                    else ["product_code", "new_qty", "real_cost"]
+                    else ["product_code", "new_qty", "real_cost", "lot_name"]
                 )
                 for col_num, tech_field in enumerate(technical_fields):
                     worksheet.write(1, col_num, tech_field, text_format)
@@ -354,11 +367,11 @@ class FnxInventoryAdjustment(models.Model):
                 for col_num, header in enumerate(header):
                     worksheet.write(0, col_num, header, header_format)
 
-                worksheet.set_column(0, 5, 25)
+                worksheet.set_column(0, 6, 25)
 
                 options_list = [str(opt["label"]) for opt in option_map.values()]
                 max_row = max(1000, len(record.line_ids) + 100)
-                col_validation = 5 if record.line_ids else 3
+                col_validation = 6 if record.line_ids else 4
                 worksheet.data_validation(
                     2,
                     col_validation,
@@ -395,6 +408,12 @@ class FnxInventoryAdjustment(models.Model):
                     worksheet.write(
                         row, 4 if record.line_ids else 3, line.real_cost, number_format
                     )
+                    worksheet.write(
+                        row,
+                        5 if record.line_ids else 3,
+                        line.lot_id.name or "",
+                        text_format,
+                    )
                     row += 1
 
                 workbook.close()
@@ -428,6 +447,8 @@ class FnxInventoryAdjustment(models.Model):
         "new_qty",
         "system_cost",
         "real_cost",
+        "lot_name",
+        "lot",
         "adjustment_type",
     }
 
@@ -625,11 +646,16 @@ class FnxInventoryAdjustment(models.Model):
                     row=row_number,
                 )
             )
+        raw_lot = self._get_row_value(row, columns, "lot_name")
+        if raw_lot in (None, ""):
+            raw_lot = self._get_row_value(row, columns, "lot")
+        lot_name = self._clean_product_code(raw_lot) or None
         return {
             "row": row_number,
             "code": code,
             "new_qty": new_qty,
             "real_cost": real_cost,
+            "lot_name": lot_name,
         }, errors
 
     def _read_excel_file(self, excel_file):
@@ -665,18 +691,19 @@ class FnxInventoryAdjustment(models.Model):
                 continue
 
             code = row_data["code"]
-            if code in seen_codes:
+            seen_key = (code, row_data.get("lot_name") or "")
+            if seen_key in seen_codes:
                 errors.append(
                     _(
                         "Row %(row)s: the product code '%(code)s' is duplicated "
                         "(first found in row %(first_row)s).",
                         row=row_number,
                         code=code,
-                        first_row=seen_codes[code],
+                        first_row=seen_codes[seen_key],
                     )
                 )
                 continue
-            seen_codes[code] = row_number
+            seen_codes[seen_key] = row_number
             result.append(row_data)
 
         workbook.close()
@@ -687,6 +714,172 @@ class FnxInventoryAdjustment(models.Model):
                 + "\n".join("- %s" % error for error in errors)
             )
         return result
+
+    def _find_import_product(self, row, products_by_code, errors):
+        matches = products_by_code.get(row["code"], [])
+        if not matches:
+            errors.append(
+                _(
+                    "Row %(row)s: no product was found with the code " "'%(code)s'.",
+                    row=row["row"],
+                    code=row["code"],
+                )
+            )
+            return None
+        if len(matches) > 1:
+            errors.append(
+                _(
+                    "Row %(row)s: the product code '%(code)s' matches more "
+                    "than one product (%(products)s).",
+                    row=row["row"],
+                    code=row["code"],
+                    products=", ".join(product.display_name for product in matches),
+                )
+            )
+            return None
+        return matches[0]
+
+    def _validate_import_product(self, product, row, errors):
+        if not product.active:
+            errors.append(
+                _(
+                    "Row %(row)s: the product '%(product)s' is archived.",
+                    row=row["row"],
+                    product=product.display_name,
+                )
+            )
+        elif product.type != "product":
+            errors.append(
+                _(
+                    "Row %(row)s: the product '%(product)s' is not a "
+                    "storable product.",
+                    row=row["row"],
+                    product=product.display_name,
+                )
+            )
+        elif product.company_id and product.company_id != self.company_id:
+            errors.append(
+                _(
+                    "Row %(row)s: the product '%(product)s' belongs to "
+                    "another company.",
+                    row=row["row"],
+                    product=product.display_name,
+                )
+            )
+
+    def _validate_import_lot(
+        self, product, row, qty_adjustment, lot_cache, lots_by_row, errors
+    ):
+        lot_name = row.get("lot_name")
+        if product.tracking == "serial" and qty_adjustment:
+            errors.append(
+                _(
+                    "Row %(row)s: the product '%(product)s' is tracked "
+                    "by serial number. Adjust its quantity from "
+                    "Inventory > Operations > Physical Inventory.",
+                    row=row["row"],
+                    product=product.display_name,
+                )
+            )
+            return
+        if lot_name and product.tracking != "lot":
+            errors.append(
+                _(
+                    "Row %(row)s: lot '%(lot)s' was provided but the "
+                    "product '%(product)s' is not tracked by lot.",
+                    row=row["row"],
+                    lot=lot_name,
+                    product=product.display_name,
+                )
+            )
+            return
+        if product.tracking == "lot" and qty_adjustment and not lot_name:
+            errors.append(
+                _(
+                    "Row %(row)s: the lot is required for product "
+                    "'%(product)s' because it is tracked by lot.",
+                    row=row["row"],
+                    product=product.display_name,
+                )
+            )
+            return
+        if not lot_name:
+            return
+
+        cache_key = (product.id, lot_name)
+        if cache_key not in lot_cache:
+            lot_cache[cache_key] = self.env["stock.lot"].search(
+                [
+                    ("product_id", "=", product.id),
+                    ("name", "=", lot_name),
+                ],
+                limit=1,
+            )
+        lot = lot_cache[cache_key]
+        if not lot:
+            errors.append(
+                _(
+                    "Row %(row)s: no lot '%(lot)s' was found for "
+                    "product '%(product)s'.",
+                    row=row["row"],
+                    lot=lot_name,
+                    product=product.display_name,
+                )
+            )
+        else:
+            lots_by_row[row["row"]] = lot
+
+    def _get_existing_import_lines(self, errors):
+        existing_by_product = {}
+        for line in self.line_ids:
+            existing_key = (line.product_id.id, line.lot_id.id)
+            if existing_key in existing_by_product:
+                label = line.product_id.display_name
+                if line.lot_id:
+                    label = "%s (%s)" % (label, line.lot_id.name)
+                errors.append(
+                    _(
+                        "The product '%(product)s' has more than one line in the "
+                        "adjustment. Remove the duplicated lines before "
+                        "importing.",
+                        product=label,
+                    )
+                )
+            existing_by_product[existing_key] = line
+        return existing_by_product
+
+    def _raise_import_errors(self, errors):
+        if errors:
+            raise UserError(
+                _("The file contains the following errors:")
+                + "\n\n"
+                + "\n".join("- %s" % error for error in errors)
+            )
+
+    def _build_import_line_commands(
+        self, excel_data_list, products_by_code, lots_by_row, existing_by_product
+    ):
+        line_commands = []
+        for row in excel_data_list:
+            product = products_by_code[row["code"]][0]
+            values = {}
+            if self.adjustment_type in ("qty", "cost_qty"):
+                values["new_qty"] = row["new_qty"]
+            if self.adjustment_type in ("cost", "cost_qty"):
+                values["real_cost"] = row["real_cost"]
+
+            lot = lots_by_row.get(row["row"])
+            if lot:
+                values["lot_id"] = lot.id
+
+            line = existing_by_product.get((product.id, lot.id if lot else False))
+            if line:
+                line_commands.append(Command.update(line.id, values))
+            else:
+                line_commands.append(
+                    Command.create({"product_id": product.id, **values})
+                )
+        return line_commands
 
     def _prepare_line_commands(self, excel_data_list):
         codes = [row["code"] for row in excel_data_list]
@@ -700,95 +893,23 @@ class FnxInventoryAdjustment(models.Model):
             products_by_code.setdefault(product.default_code, []).append(product)
 
         errors = []
+        lots_by_row = {}
+        lot_cache = {}
+        qty_adjustment = self.adjustment_type in ("qty", "cost_qty")
         for row in excel_data_list:
-            matches = products_by_code.get(row["code"], [])
-            if not matches:
-                errors.append(
-                    _(
-                        "Row %(row)s: no product was found with the code "
-                        "'%(code)s'.",
-                        row=row["row"],
-                        code=row["code"],
-                    )
-                )
+            product = self._find_import_product(row, products_by_code, errors)
+            if not product:
                 continue
-            if len(matches) > 1:
-                errors.append(
-                    _(
-                        "Row %(row)s: the product code '%(code)s' matches more "
-                        "than one product (%(products)s).",
-                        row=row["row"],
-                        code=row["code"],
-                        products=", ".join(product.display_name for product in matches),
-                    )
-                )
-                continue
-
-            product = matches[0]
-            if not product.active:
-                errors.append(
-                    _(
-                        "Row %(row)s: the product '%(product)s' is archived.",
-                        row=row["row"],
-                        product=product.display_name,
-                    )
-                )
-            elif product.type != "product":
-                errors.append(
-                    _(
-                        "Row %(row)s: the product '%(product)s' is not a "
-                        "storable product.",
-                        row=row["row"],
-                        product=product.display_name,
-                    )
-                )
-            elif product.company_id and product.company_id != self.company_id:
-                errors.append(
-                    _(
-                        "Row %(row)s: the product '%(product)s' belongs to "
-                        "another company.",
-                        row=row["row"],
-                        product=product.display_name,
-                    )
-                )
-
-        existing_by_product = {}
-        for line in self.line_ids:
-            if line.product_id in existing_by_product:
-                errors.append(
-                    _(
-                        "The product '%(product)s' has more than one line in the "
-                        "adjustment. Remove the duplicated lines before "
-                        "importing.",
-                        product=line.product_id.display_name,
-                    )
-                )
-            existing_by_product[line.product_id] = line
-
-        if errors:
-            raise UserError(
-                _("The file contains the following errors:")
-                + "\n\n"
-                + "\n".join("- %s" % error for error in errors)
+            self._validate_import_product(product, row, errors)
+            self._validate_import_lot(
+                product, row, qty_adjustment, lot_cache, lots_by_row, errors
             )
 
-        line_commands = []
-        for row in excel_data_list:
-            product = products_by_code[row["code"]][0]
-            values = {}
-            if self.adjustment_type in ("qty", "cost_qty"):
-                values["new_qty"] = row["new_qty"]
-            if self.adjustment_type in ("cost", "cost_qty"):
-                values["real_cost"] = row["real_cost"]
-
-            line = existing_by_product.get(product)
-            if line:
-                line_commands.append(Command.update(line.id, values))
-            else:
-                line_commands.append(
-                    Command.create({"product_id": product.id, **values})
-                )
-        return line_commands
+        existing_by_product = self._get_existing_import_lines(errors)
+        self._raise_import_errors(errors)
+        return self._build_import_line_commands(
+            excel_data_list, products_by_code, lots_by_row, existing_by_product
+        )
 
     def import_template(self):
         for record in self:
@@ -895,7 +1016,13 @@ class FnxInventoryAdjustmentLine(models.Model):
     _name = "fnx.inventory.adjustment.line"
     _description = "FnxInventoryAdjustmentLine"
 
-    _BUSINESS_FIELDS = {"product_id", "new_qty", "real_cost", "adjustment_id"}
+    _BUSINESS_FIELDS = {
+        "product_id",
+        "lot_id",
+        "new_qty",
+        "real_cost",
+        "adjustment_id",
+    }
 
     stock_quant_id = fields.Many2one(
         "stock.quant",
@@ -923,6 +1050,20 @@ class FnxInventoryAdjustmentLine(models.Model):
     product_id = fields.Many2one(
         "product.product",
         required=True,
+    )
+
+    lot_id = fields.Many2one(
+        "stock.lot",
+        string="Lot",
+        domain="[('product_id', '=', product_id)]",
+        index=True,
+    )
+
+    # The web client cannot evaluate `product_id.tracking`, so the views
+    # use this related field to show/hide `lot_id`.
+    product_tracking = fields.Selection(
+        related="product_id.tracking",
+        readonly=True,
     )
 
     currency_id = fields.Many2one(
@@ -996,7 +1137,7 @@ class FnxInventoryAdjustmentLine(models.Model):
                 )
         return super().unlink()
 
-    @api.constrains("product_id", "adjustment_id", "new_qty", "real_cost")
+    @api.constrains("product_id", "lot_id", "adjustment_id", "new_qty", "real_cost")
     def _check_line_values(self):
         for line in self:
             product = line.product_id
@@ -1036,8 +1177,30 @@ class FnxInventoryAdjustmentLine(models.Model):
                         product=label,
                     )
                 )
+            if line.lot_id and line.lot_id.product_id != product:
+                raise ValidationError(
+                    _(
+                        "Lot '%(lot)s' does not belong to product '%(product)s'.",
+                        lot=line.lot_id.name,
+                        product=label,
+                    )
+                )
+            if (
+                product.tracking == "lot"
+                and adjustment.adjustment_type in ("qty", "cost_qty")
+                and not line.lot_id
+            ):
+                raise ValidationError(
+                    _(
+                        "Select a lot for tracked product '%(product)s' "
+                        "before adjusting its quantity.",
+                        product=label,
+                    )
+                )
             duplicated = adjustment.line_ids.filtered(
-                lambda other: other != line and other.product_id == product
+                lambda other: other != line
+                and other.product_id == product
+                and other.lot_id == line.lot_id
             )
             if duplicated:
                 raise ValidationError(
@@ -1048,10 +1211,12 @@ class FnxInventoryAdjustmentLine(models.Model):
                     )
                 )
 
-    @api.onchange("product_id", "adjustment_id")
+    @api.onchange("product_id", "lot_id", "adjustment_id")
     def _onchange_product_id(self):
         if not self.product_id:
             return
+        if self.product_id.tracking != "lot":
+            self.lot_id = False
         # Start from the current values so a line created manually does not
         # empty the stock or the cost by accident.
         self.new_qty = self.system_qty
@@ -1074,6 +1239,7 @@ class FnxInventoryAdjustmentLine(models.Model):
 
     @api.depends(
         "product_id",
+        "lot_id",
         "adjustment_id.origin_location_id",
         "adjustment_id.company_id",
     )
@@ -1087,6 +1253,7 @@ class FnxInventoryAdjustmentLine(models.Model):
                 [
                     ("product_id", "=", record.product_id.id),
                     ("location_id", "=", location.id),
+                    ("lot_id", "=", record.lot_id.id),
                     "|",
                     ("company_id", "=", record.adjustment_id.company_id.id),
                     ("company_id", "=", False),
@@ -1102,6 +1269,7 @@ class FnxInventoryAdjustmentLine(models.Model):
             [
                 ("product_id", "=", self.product_id.id),
                 ("location_id", "=", location.id),
+                ("lot_id", "=", self.lot_id.id),
                 "|",
                 ("company_id", "=", self.adjustment_id.company_id.id),
                 ("company_id", "=", False),
@@ -1121,12 +1289,20 @@ class FnxInventoryAdjustmentLine(models.Model):
 
     def _check_quantity_adjustment(self):
         self.ensure_one()
-        if self.product_id.tracking != "none":
+        if self.product_id.tracking == "serial":
             raise UserError(
                 _(
-                    "Product '%(product)s' is tracked by lot or serial number. "
+                    "Product '%(product)s' is tracked by serial number. "
                     "Adjust its quantity from Inventory > Operations > Physical "
                     "Inventory.",
+                    product=self.product_id.display_name,
+                )
+            )
+        if self.product_id.tracking == "lot" and not self.lot_id:
+            raise UserError(
+                _(
+                    "Select a lot for product '%(product)s' before "
+                    "adjusting its quantity.",
                     product=self.product_id.display_name,
                 )
             )
@@ -1175,6 +1351,7 @@ class FnxInventoryAdjustmentLine(models.Model):
                     {
                         "product_id": line.product_id.id,
                         "location_id": line.adjustment_id.origin_location_id.id,
+                        "lot_id": line.lot_id.id,
                         "inventory_quantity": line.new_qty,
                     }
                 )
@@ -1237,6 +1414,15 @@ class FnxInventoryAdjustmentLine(models.Model):
         )
         wizard.action_validate_revaluation()
 
+    def _get_picking_branch_vals(self, dest_location):
+        """Branch values for the picking created by a qty/cost adjustment.
+
+        The neutral core knows no branch model; a bridge module for a
+        specific branch base overrides this hook.
+        """
+        self.ensure_one()
+        return {}
+
     def _process_qty_cost(self):
         for line in self:
             adj = line.adjustment_id
@@ -1290,6 +1476,30 @@ class FnxInventoryAdjustmentLine(models.Model):
                     )
 
                 qty_to_process = abs(qty_var)
+                move_vals = {
+                    "name": line.product_id.display_name,
+                    "product_id": line.product_id.id,
+                    "product_uom": line.product_uom_id.id,
+                    "product_uom_qty": qty_to_process,
+                    "location_id": location_id.id,
+                    "location_dest_id": location_dest_id.id,
+                    "price_unit": line.real_cost,
+                }
+                if line.lot_id:
+                    move_vals["move_line_ids"] = [
+                        (
+                            0,
+                            0,
+                            {
+                                "product_id": line.product_id.id,
+                                "product_uom_id": line.product_uom_id.id,
+                                "quantity": qty_to_process,
+                                "location_id": location_id.id,
+                                "location_dest_id": location_dest_id.id,
+                                "lot_id": line.lot_id.id,
+                            },
+                        )
+                    ]
                 picking = (
                     self.env["stock.picking"]
                     .with_context(
@@ -1301,23 +1511,9 @@ class FnxInventoryAdjustmentLine(models.Model):
                             "location_id": location_id.id,
                             "location_dest_id": location_dest_id.id,
                             "company_id": adj.company_id.id,
-                            "pf_branch_id": dest_loc.pf_branch_id.id,
+                            **line._get_picking_branch_vals(dest_loc),
                             "origin": adj.name,
-                            "move_ids_without_package": [
-                                (
-                                    0,
-                                    0,
-                                    {
-                                        "name": line.product_id.display_name,
-                                        "product_id": line.product_id.id,
-                                        "product_uom": line.product_uom_id.id,
-                                        "product_uom_qty": qty_to_process,
-                                        "location_id": location_id.id,
-                                        "location_dest_id": location_dest_id.id,
-                                        "price_unit": line.real_cost,
-                                    },
-                                )
-                            ],
+                            "move_ids_without_package": [(0, 0, move_vals)],
                         }
                     )
                 )
@@ -1331,7 +1527,12 @@ class FnxInventoryAdjustmentLine(models.Model):
                 else:
                     picking.action_confirm()
 
-                picking.move_ids_without_package._set_quantity_done(qty_to_process)
+                if line.lot_id:
+                    picking.move_ids_without_package.move_line_ids.lot_id = (
+                        line.lot_id.id
+                    )
+                else:
+                    picking.move_ids_without_package._set_quantity_done(qty_to_process)
                 validate_result = picking.button_validate()
                 if isinstance(validate_result, dict) or picking.state != "done":
                     raise UserError(

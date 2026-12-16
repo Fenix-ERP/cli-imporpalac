@@ -97,10 +97,7 @@
                         </group>
                     </group>
                     <group>
-                        <field
-                            name="terms_and_conditions"
-                            readonly="state in ['done', 'confirmed']"
-                        />
+                        <field name="terms_and_conditions" />
                     </group>
                     <notebook>
                         <page name="Adjustment Lines">
@@ -110,6 +107,11 @@
                                     <field
                                         name="product_id"
                                         domain="[('type', '=', 'product')]"
+                                        readonly="parent_state in ['done', 'confirmed']"
+                                    />
+                                    <field
+                                        name="lot_id"
+                                        column_invisible="parent.adjustment_type not in ('qty', 'cost_qty')"
                                         readonly="parent_state in ['done', 'confirmed']"
                                     />
                                     <field name="currency_id" column_invisible="True" />
@@ -174,6 +176,15 @@
                                                 name="product_id"
                                                 domain="[('type', '=', 'product')]"
                                                 readonly="parent_state in ['done', 'confirmed']"
+                                            />
+                                            <field
+                                                name="lot_id"
+                                                invisible="parent.adjustment_type not in ('qty', 'cost_qty') or product_tracking != 'lot'"
+                                                readonly="parent_state in ['done', 'confirmed']"
+                                            />
+                                            <field
+                                                name="product_tracking"
+                                                invisible="1"
                                             />
                                             <field name="currency_id" invisible="1" />
                                             <field name="parent_state" invisible="1" />

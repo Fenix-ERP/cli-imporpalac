@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-14 22:30+0000\n"
-"PO-Revision-Date: 2026-10-14 22:30+0000\n"
+"POT-Creation-Date: 2026-12-16 21:09+0000\n"
+"PO-Revision-Date: 2026-12-16 21:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,9 +16,23 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "%(count)s line(s) imported successfully."
+msgstr "Se importaron %(count)s línea(s) correctamente."
+
+#. module: fnx_inventory_adjustment
 #: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.view_fnx_inventory_adjustment_form
 msgid "<span class=\"o_stat_text\">Open Pickings</span>"
 msgstr "<span class=\"o_stat_text\">Abrir Albaranes</span>"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "A processed adjustment cannot be cancelled."
+msgstr "No se puede cancelar un ajuste procesado."
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
@@ -46,6 +60,38 @@ msgid "Accounting Entry"
 msgstr "Asiento Contable"
 
 #. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de excepción de actividad"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Add at least one adjustment line before continuing."
+msgstr "Agregue al menos una línea de ajuste antes de continuar."
+
+#. module: fnx_inventory_adjustment
 #: model:ir.model.fields.selection,name:fnx_inventory_adjustment.selection__fnx_inventory_adjustment__adjustment_type__cost
 msgid "Adjust Global Cost"
 msgstr "Ajustar Costo Global"
@@ -69,6 +115,13 @@ msgstr "Ajuste"
 #. odoo-python
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #, python-format
+msgid "Adjustment Moves"
+msgstr "Movimientos de ajuste"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
 msgid "Adjustment Pickings"
 msgstr "Ajuste de Albaranes"
 
@@ -85,8 +138,8 @@ msgstr "Tipo de Ajuste"
 #. odoo-python
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #, python-format
-msgid "All Cost Updated"
-msgstr "Todos los Costos Actualizados"
+msgid "Adjustment processed successfully."
+msgstr "El ajuste se procesó correctamente."
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
@@ -96,15 +149,50 @@ msgid "Approved By"
 msgstr "Aprobado Por"
 
 #. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_attachment_count
+msgid "Attachment Count"
+msgstr "Cantidad de adjuntos"
+
+#. module: fnx_inventory_adjustment
 #: model:ir.model.fields.selection,name:fnx_inventory_adjustment.selection__fnx_inventory_adjustment__state__cancel
 #: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.view_fnx_inventory_adjustment_report_wizard_form
 msgid "Cancel"
 msgstr "Cancelar"
 
 #. module: fnx_inventory_adjustment
+#: model:ir.model,name:fnx_inventory_adjustment.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: fnx_inventory_adjustment
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__company_id
 msgid "Company"
 msgstr "Compañía"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model,name:fnx_inventory_adjustment.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/res_company.py:0
+#, python-format
+msgid ""
+"Configure the '%(account)s' in the company settings before processing the "
+"adjustment."
+msgstr ""
+"Configure la '%(account)s' en la configuración de la compañía antes de "
+"procesar el ajuste."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"Configure the origin location before adjusting the quantity of product "
+"'%(product)s'."
+msgstr "Configure la ubicación de origen antes de ajustar la cantidad del producto '%(product)s'."
 
 #. module: fnx_inventory_adjustment
 #: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.view_fnx_inventory_adjustment_form
@@ -119,11 +207,47 @@ msgstr "Confirmado"
 #. module: fnx_inventory_adjustment
 #. odoo-python
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
-#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment_line__system_cost
 #, python-format
 msgid "Cost"
 msgstr "Costo"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
+#, python-format
+msgid "Cost Variation"
+msgstr "Variación del costo"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_res_company__fnx_inventory_adjustment_loss_account_id
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_res_config_settings__fnx_inventory_adjustment_loss_account_id
+#: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.res_config_settings_view_form
+msgid ""
+"Counterpart account used when an inventory adjustment decreases the stock "
+"quantity or value."
+msgstr ""
+"Cuenta de contrapartida utilizada cuando un ajuste de inventario disminuye "
+"la cantidad o el valor del stock."
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_res_company__fnx_inventory_adjustment_gain_account_id
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_res_config_settings__fnx_inventory_adjustment_gain_account_id
+#: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.res_config_settings_view_form
+msgid ""
+"Counterpart account used when an inventory adjustment increases the stock "
+"quantity or value."
+msgstr ""
+"Cuenta de contrapartida utilizada cuando un ajuste de inventario incrementa "
+"la cantidad o el valor del stock."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
+#, python-format
+msgid "Created By"
+msgstr "Creado por"
 
 #. module: fnx_inventory_adjustment
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_adjustment_reason__create_uid
@@ -193,6 +317,13 @@ msgid "Description"
 msgstr "Descripción"
 
 #. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
+#, python-format
+msgid "Direction"
+msgstr "Dirección"
+
+#. module: fnx_inventory_adjustment
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_adjustment_reason__display_name
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__display_name
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment_line__display_name
@@ -212,17 +343,17 @@ msgstr "Borrador"
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
-#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
 #, python-format
-msgid "Error reading Excel file: %s"
-msgstr "Error al leer el archivo Excel: %s"
+msgid "Entry"
+msgstr "Asiento"
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #, python-format
 msgid "Error: %s"
-msgstr ""
+msgstr "Error: %s"
 
 #. module: fnx_inventory_adjustment
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__excel_file
@@ -233,6 +364,13 @@ msgstr "Archivo Excel"
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__excel_filename
 msgid "Excel Filename"
 msgstr "Nombre del Archivo Excel"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
+#, python-format
+msgid "Exit"
+msgstr "Salida"
 
 #. module: fnx_inventory_adjustment
 #: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.view_fnx_inventory_adjustment_report_wizard_form
@@ -257,13 +395,6 @@ msgstr "Motivo de ajuste"
 #: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.view_fnx_inventory_adjustment_form
 msgid "Fenix Inventory Adjustment"
 msgstr "Ajuste de Inventario Fenix"
-
-#. module: fnx_inventory_adjustment
-#. odoo-python
-#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
-#, python-format
-msgid "File required"
-msgstr "Archivo requerido"
 
 #. module: fnx_inventory_adjustment
 #: model:ir.sequence,name:fnx_inventory_adjustment.seq_cost_fnx_inventory_adjustment
@@ -307,12 +438,53 @@ msgid "FnxInventoryAdjustmentReportWizard"
 msgstr "Asistente de Reporte de Ajuste de Inventario Fnx"
 
 #. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_fnx_inventory_adjustment__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome, por ejemplo, fa-tasks"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__has_message
+msgid "Has Message"
+msgstr "Tiene mensajes"
+
+#. module: fnx_inventory_adjustment
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_adjustment_reason__id
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__id
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment_line__id
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment_report_wizard__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_fnx_inventory_adjustment__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono para indicar una actividad excepcional."
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, los mensajes nuevos requieren su atención."
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_has_error
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
 
 #. module: fnx_inventory_adjustment
 #: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.view_fnx_inventory_adjustment_form
@@ -327,6 +499,26 @@ msgid "Inventory Adjustment %(adjustment)s - %(line)s - REASON: %(reason)s"
 msgstr "Ajuste de inventraio %(adjustment)s - %(line)s - MOTIVO: %(reason)s"
 
 #. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/res_company.py:0
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_res_company__fnx_inventory_adjustment_gain_account_id
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_res_config_settings__fnx_inventory_adjustment_gain_account_id
+#: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.res_config_settings_view_form
+#, python-format
+msgid "Inventory Adjustment Gain Account"
+msgstr "Cuenta de Ganancia por Ajuste de Inventario"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/res_company.py:0
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_res_company__fnx_inventory_adjustment_loss_account_id
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_res_config_settings__fnx_inventory_adjustment_loss_account_id
+#: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.res_config_settings_view_form
+#, python-format
+msgid "Inventory Adjustment Loss Account"
+msgstr "Cuenta de Pérdida por Ajuste de Inventario"
+
+#. module: fnx_inventory_adjustment
 #: model:ir.actions.act_window,name:fnx_inventory_adjustment.action_fnx_inventory_adjustment_report_wizard
 #: model:ir.ui.menu,name:fnx_inventory_adjustment.menu_fnx_inventory_adjustment_report
 #: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.view_fnx_inventory_adjustment_report_wizard_form
@@ -339,6 +531,11 @@ msgstr "Reporte de Ajuste de Inventario"
 #, python-format
 msgid "Inventory Adjustments"
 msgstr "Ajustes de Inventario"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
 
 #. module: fnx_inventory_adjustment
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_adjustment_reason__write_uid
@@ -365,8 +562,75 @@ msgstr "Línea"
 #. odoo-python
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #, python-format
-msgid "Lines imported successfully."
-msgstr "Líneas importadas correctamente."
+msgid "Lines can only be added while the adjustment is in draft state."
+msgstr "Las líneas solo se pueden agregar mientras el ajuste esté en estado borrador."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Lines can only be deleted while the adjustment is in draft state."
+msgstr "Las líneas solo se pueden eliminar mientras el ajuste esté en estado borrador."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Lines can only be imported while the adjustment is in draft state."
+msgstr "Las líneas solo se pueden importar mientras el ajuste esté en estado borrador."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Lines can only be modified while the adjustment is in draft state."
+msgstr "Las líneas solo se pueden modificar mientras el ajuste esté en estado borrador."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
+#, python-format
+msgid "Lot"
+msgstr "Lote"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Lot '%(lot)s' does not belong to product '%(product)s'."
+msgstr "El lote '%(lot)s' no pertenece al producto '%(product)s'."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Lot (tracked products only)"
+msgstr "Lote (solo para productos rastreados)"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: fnx_inventory_adjustment
+#: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.view_fnx_inventory_adjustment_form
+msgid "Moved Cost"
+msgstr "Costo movido"
+
+#. module: fnx_inventory_adjustment
+#: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.view_fnx_inventory_adjustment_form
+msgid "Moved Quantity"
+msgstr "Cantidad movida"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
 
 #. module: fnx_inventory_adjustment
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_adjustment_reason__name
@@ -376,6 +640,8 @@ msgstr "Nombre"
 #. module: fnx_inventory_adjustment
 #. odoo-python
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.view_fnx_inventory_adjustment_form
 #, python-format
 msgid "New Cost"
 msgstr "Costo Nuevo"
@@ -383,36 +649,63 @@ msgstr "Costo Nuevo"
 #. module: fnx_inventory_adjustment
 #. odoo-python
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment_line__new_qty
 #, python-format
 msgid "New Qty"
 msgstr "Cantidad Nueva"
 
 #. module: fnx_inventory_adjustment
+#: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.view_fnx_inventory_adjustment_form
+msgid "New Quantity"
+msgstr "Nueva cantidad"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "New line"
+msgstr "Nueva línea"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Próximo evento de calendario de actividad"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la siguiente actividad"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: fnx_inventory_adjustment
 #. odoo-python
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #, python-format
-msgid "No Data"
-msgstr "Sin Datos"
+msgid "No inventory adjustment location found for company '%s'."
+msgstr ""
+"No se encontró una ubicación de ajuste de inventario para la compañía '%s'."
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #, python-format
 msgid ""
-"No incoming operation type with a source location could be found for "
-"location '%(dest_loc)s' (branch '%(dest_loc_branch)s'). Check the warehouse "
+"No operation type found for warehouse '%(warehouse)s'. Check the warehouse "
 "configuration."
 msgstr ""
-"No se pudo encontrar ningún tipo de operación entrante con una ubicación de origen para"
-"ubicación '%(dest_loc)s' (sucursal '%(dest_loc_branch)s'). Revisa la configuración del almacén "
-
-#. module: fnx_inventory_adjustment
-#. odoo-python
-#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
-#, python-format
-msgid "No matching products found to update or create."
-msgstr "No se encontraron productos coincidentes para actualizar o crear."
+"No se encontró un tipo de operación para el almacén '%(warehouse)s'. Revise "
+"la configuración del almacén."
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
@@ -422,9 +715,53 @@ msgid "No valid value"
 msgstr "Sin valor válido"
 
 #. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__notes
+#, python-format
 msgid "Notes"
 msgstr "Notas"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
+#, python-format
+msgid "Old Qty"
+msgstr "Cantidad anterior"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Only adjustments in draft state can be confirmed."
+msgstr "Solo se pueden confirmar ajustes en estado borrador."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Only confirmed adjustments can be processed."
+msgstr "Solo se pueden procesar ajustes confirmados."
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
@@ -434,22 +771,28 @@ msgid "Operation Type"
 msgstr "Tipo de Operación"
 
 #. module: fnx_inventory_adjustment
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_fnx_inventory_adjustment__excel_file
+msgid ""
+"Optional when the adjustment lines are entered manually. Required only to "
+"import the template."
+msgstr "Opcional cuando las líneas de ajuste se ingresan manualmente. Obligatorio solo para importar la plantilla."
+
+#. module: fnx_inventory_adjustment
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__origin_location_id
 msgid "Origin Location"
 msgstr "Ubicación de Origen"
 
 #. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
+#, python-format
+msgid "Page"
+msgstr "Página"
+
+#. module: fnx_inventory_adjustment
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__picking_ids
 msgid "Picking"
 msgstr "Albarán"
-
-#. module: fnx_inventory_adjustment
-#. odoo-python
-#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
-#, python-format
-msgid "Please upload an Excel file first in the 'Excel File' field."
-msgstr ""
-"Por favor, cargue primero un archivo Excel en el campo 'Archivo Excel'."
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
@@ -471,6 +814,57 @@ msgstr "Producto"
 #. module: fnx_inventory_adjustment
 #. odoo-python
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Product '%(product)s' belongs to another company than the adjustment."
+msgstr "El producto '%(product)s' pertenece a una compañía distinta a la del ajuste."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"Product '%(product)s' has no stock in company '%(company)s', so its cost "
+"cannot be adjusted."
+msgstr "El producto '%(product)s' no tiene existencias en la compañía '%(company)s', por lo que su costo no puede ajustarse."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"Product '%(product)s' is tracked by lot. Select a lot for the line or add "
+"the 'Lot' column in the Excel template."
+msgstr "El producto '%(product)s' se controla por lotes. Seleccione un lote para la línea o agregue la columna 'Lote' en la plantilla de Excel."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"Product '%(product)s' is tracked by serial number. Adjust its quantity from "
+"Inventory > Operations > Physical Inventory."
+msgstr "El producto '%(product)s' se controla por número de serie. Ajuste su cantidad desde Inventario > Operaciones > Inventario físico."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Product '%(product)s' must be a storable product."
+msgstr "El producto '%(product)s' debe ser un producto almacenable."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"Product '%(product)s' uses the standard cost method and cannot be revalued."
+msgstr "El producto '%(product)s' utiliza el método de costo estándar y no puede revalorarse."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
 #, python-format
 msgid "Product Code"
@@ -483,6 +877,14 @@ msgstr "Variación Cant."
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
+#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
+#, python-format
+msgid "Qty Variation"
+msgstr "Variación de cantidad"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
 #, python-format
@@ -490,11 +892,9 @@ msgid "Quantity"
 msgstr "Cantidad"
 
 #. module: fnx_inventory_adjustment
-#. odoo-python
-#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
-#, python-format
-msgid "Read Error"
-msgstr "Error de Lectura"
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__rating_ids
+msgid "Ratings"
+msgstr "Calificaciones"
 
 #. module: fnx_inventory_adjustment
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment_line__real_cost
@@ -515,9 +915,17 @@ msgid "Reference"
 msgstr "Referencia"
 
 #. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__user_id
+#, python-format
 msgid "Responsible"
 msgstr "Responsable"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
@@ -525,6 +933,166 @@ msgstr "Responsable"
 #, python-format
 msgid "Reviewed By"
 msgstr "Revisado Por"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Row %(row)s: '%(value)s' is not a valid adjustment type."
+msgstr "Fila %(row)s: '%(value)s' no es un tipo de ajuste válido."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Row %(row)s: '%(value)s' is not a valid number for '%(field)s'."
+msgstr "Fila %(row)s: '%(value)s' no es un número válido para '%(field)s'."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Row %(row)s: 'New Cost' is required for a cost adjustment."
+msgstr "Fila %(row)s: 'Nuevo costo' es obligatorio para un ajuste de costo."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Row %(row)s: 'New Qty' is required for a quantity adjustment."
+msgstr "Fila %(row)s: 'Nueva cantidad' es obligatorio para un ajuste de cantidad."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"Row %(row)s: lot '%(lot)s' was provided but the product '%(product)s' is not"
+" tracked by lot."
+msgstr "Fila %(row)s: se indicó el lote '%(lot)s', pero el producto '%(product)s' no se controla por lotes."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Row %(row)s: no lot '%(lot)s' was found for product '%(product)s'."
+msgstr "Fila %(row)s: no se encontró el lote '%(lot)s' para el producto '%(product)s'."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Row %(row)s: no product was found with the code '%(code)s'."
+msgstr "Fila %(row)s: no se encontró ningún producto con el código '%(code)s'."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"Row %(row)s: the adjustment type '%(row_type)s' does not match the "
+"adjustment type '%(adjustment_type)s'."
+msgstr "Fila %(row)s: el tipo de ajuste '%(row_type)s' no coincide con el tipo de ajuste '%(adjustment_type)s'."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"Row %(row)s: the lot is required for product '%(product)s' because it is "
+"tracked by lot."
+msgstr "Fila %(row)s: el lote es obligatorio para el producto '%(product)s' porque se controla por lotes."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Row %(row)s: the new cost cannot be negative."
+msgstr "Fila %(row)s: el nuevo costo no puede ser negativo."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Row %(row)s: the new quantity cannot be negative."
+msgstr "Fila %(row)s: la nueva cantidad no puede ser negativa."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Row %(row)s: the product '%(product)s' belongs to another company."
+msgstr "Fila %(row)s: el producto '%(product)s' pertenece a otra compañía."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Row %(row)s: the product '%(product)s' is archived."
+msgstr "Fila %(row)s: el producto '%(product)s' está archivado."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Row %(row)s: the product '%(product)s' is not a storable product."
+msgstr "Fila %(row)s: el producto '%(product)s' no es almacenable."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"Row %(row)s: the product '%(product)s' is tracked by serial number. Adjust "
+"its quantity from Inventory > Operations > Physical Inventory."
+msgstr "Fila %(row)s: el producto '%(product)s' se controla por número de serie. Ajuste su cantidad desde Inventario > Operaciones > Inventario físico."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"Row %(row)s: the product code '%(code)s' is duplicated (first found in row "
+"%(first_row)s)."
+msgstr "Fila %(row)s: el código de producto '%(code)s' está duplicado (primera aparición en la fila %(first_row)s)."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"Row %(row)s: the product code '%(code)s' matches more than one product "
+"(%(products)s)."
+msgstr "Fila %(row)s: el código de producto '%(code)s' coincide con más de un producto (%(products)s)."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Row %(row)s: the product code is required."
+msgstr "Fila %(row)s: el código de producto es obligatorio."
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega de SMS"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "Select a lot for product '%(product)s' before adjusting its quantity."
+msgstr "Seleccione un lote para el producto '%(product)s' antes de ajustar su cantidad."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"Select a lot for tracked product '%(product)s' before adjusting its "
+"quantity."
+msgstr "Seleccione un lote para el producto rastreado '%(product)s' antes de ajustar su cantidad."
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
@@ -541,10 +1109,34 @@ msgid "Select an option in the list %s"
 msgstr "Seleccione una opción de la lista %s"
 
 #. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"Several stock quants were found for product '%(product)s' in location "
+"'%(location)s'. Adjust this product from Inventory > Operations > Physical "
+"Inventory."
+msgstr "Se encontraron varias cantidades de existencias para el producto '%(product)s' en la ubicación '%(location)s'. Ajuste este producto desde Inventario > Operaciones > Inventario físico."
+
+#. module: fnx_inventory_adjustment
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__state
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment_line__parent_state
 msgid "State"
 msgstr "Estado"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_fnx_inventory_adjustment__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Estado basado en las actividades\nVencida: la fecha límite ya pasó\nHoy: la fecha de la actividad es hoy\nPlanificada: actividades futuras."
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model,name:fnx_inventory_adjustment.model_stock_move
+msgid "Stock Move"
+msgstr "Movimiento de stock"
 
 #. module: fnx_inventory_adjustment
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment_line__stock_move_ids
@@ -559,9 +1151,15 @@ msgstr "Existencia"
 #. module: fnx_inventory_adjustment
 #. odoo-python
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #, python-format
 msgid "Success"
 msgstr "Éxito"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment_line__system_cost
+msgid "System Cost"
+msgstr "Costo"
 
 #. module: fnx_inventory_adjustment
 #: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment_line__system_qty
@@ -589,112 +1187,97 @@ msgstr "Términos y Condiciones"
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/res_company.py:0
+#, python-format
+msgid "The '%(account)s' must belong to the same company as the adjustment."
+msgstr "La '%(account)s' debe pertenecer a la misma compañía del ajuste."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "The Excel file could not be read: %s"
+msgstr "No se pudo leer el archivo de Excel: %s"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "The Excel file does not contain any worksheet."
+msgstr "El archivo de Excel no contiene ninguna hoja de cálculo."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "The adjustment type '%s' is not supported."
+msgstr "El tipo de ajuste '%s' no es compatible."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "The file contains the following errors:"
+msgstr "El archivo contiene los siguientes errores:"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "The file does not contain any product row to import."
+msgstr "El archivo no contiene ninguna fila de producto para importar."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #, python-format
 msgid ""
-"The operation type '%s' has no default source location and the 'Vendors' "
-"location is missing."
-msgstr ""
-"El tipo de operación '%s' no tiene una ubicación de origen predeterminada y "
-"falta la ubicación 'Vendedores'."
+"The file does not contain the technical header row. Download the template "
+"again and do not delete the row that contains 'product_code', 'new_qty' and "
+"'real_cost'."
+msgstr "El archivo no contiene la fila técnica de encabezado. Descargue nuevamente la plantilla y no elimine la fila que contiene 'product_code', 'new_qty' y 'real_cost'."
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
-#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
-#, python-format
-msgid "The start date must be before the end date."
-msgstr "La fecha de inicio debe ser anterior a la fecha de fin."
-
-#. module: fnx_inventory_adjustment
-#. odoo-python
-#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
-#, python-format
-msgid "Time"
-msgstr "Hora"
-
-#. module: fnx_inventory_adjustment
-#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment_line__product_uom_id
-msgid "Unit of Measure"
-msgstr "Unidad de Medida"
-
-#. module: fnx_inventory_adjustment
-#. odoo-python
-#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
-#, python-format
-msgid "User"
-msgstr "Usuario"
-
-#. module: fnx_inventory_adjustment
-#: model:ir.model.fields,help:fnx_inventory_adjustment.field_fnx_inventory_adjustment_line__system_cost
-msgid ""
-"Value of the product (automatically computed in AVCO).\n"
-"        Used to value the product when the purchase cost is not known (e.g. inventory adjustment).\n"
-"        Used to compute margins on sale orders."
-msgstr ""
-"Valor del producto (calculado automáticamente en AVCO).\n"
-"        Se utiliza para valorar el producto cuando no se conoce el costo de compra (por ejemplo, ajuste de inventario).\n"
-"        Se utiliza para calcular los márgenes en las órdenes de venta."
-
-#. module: fnx_inventory_adjustment
-#. odoo-python
-#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
-#, python-format
-msgid "Warehouse"
-msgstr "Almacén"
-
-#. module: fnx_inventory_adjustment
-#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_res_company__fnx_inventory_adjustment_gain_account_id
-#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_res_config_settings__fnx_inventory_adjustment_gain_account_id
-#: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.res_config_settings_view_form
-msgid "Inventory Adjustment Gain Account"
-msgstr "Cuenta de Ganancia por Ajuste de Inventario"
-
-#. module: fnx_inventory_adjustment
-#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_res_company__fnx_inventory_adjustment_loss_account_id
-#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_res_config_settings__fnx_inventory_adjustment_loss_account_id
-#: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.res_config_settings_view_form
-msgid "Inventory Adjustment Loss Account"
-msgstr "Cuenta de Pérdida por Ajuste de Inventario"
-
-#. module: fnx_inventory_adjustment
-#: model:ir.model.fields,help:fnx_inventory_adjustment.field_res_company__fnx_inventory_adjustment_gain_account_id
-#: model:ir.model.fields,help:fnx_inventory_adjustment.field_res_config_settings__fnx_inventory_adjustment_gain_account_id
-msgid ""
-"Counterpart account used when an inventory adjustment increases the stock "
-"quantity or value."
-msgstr ""
-"Cuenta de contrapartida utilizada cuando un ajuste de inventario incrementa "
-"la cantidad o el valor del stock."
-
-#. module: fnx_inventory_adjustment
-#: model:ir.model.fields,help:fnx_inventory_adjustment.field_res_company__fnx_inventory_adjustment_loss_account_id
-#: model:ir.model.fields,help:fnx_inventory_adjustment.field_res_config_settings__fnx_inventory_adjustment_loss_account_id
-msgid ""
-"Counterpart account used when an inventory adjustment decreases the stock "
-"quantity or value."
-msgstr ""
-"Cuenta de contrapartida utilizada cuando un ajuste de inventario disminuye "
-"la cantidad o el valor del stock."
-
-#. module: fnx_inventory_adjustment
-#. odoo-python
-#: code:addons/fnx_inventory_adjustment/models/res_company.py:0
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #, python-format
 msgid ""
-"Configure the '%(account)s' in the company settings before processing the "
+"The inventory adjustment of product '%(product)s' could not be applied "
+"because the stock quant is outdated. Refresh the inventory and try again."
+msgstr "No se pudo aplicar el ajuste de inventario del producto '%(product)s' porque la cantidad de existencias está desactualizada. Actualice el inventario y vuelva a intentarlo."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "The new cost of product '%(product)s' cannot be negative."
+msgstr "El nuevo costo del producto '%(product)s' no puede ser negativo."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "The new quantity of product '%(product)s' cannot be negative."
+msgstr "La nueva cantidad del producto '%(product)s' no puede ser negativa."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "The origin location '%(location)s' must be an internal location."
+msgstr "La ubicación de origen '%(location)s' debe ser una ubicación interna."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"The origin location '%(location)s' must belong to the same company as the "
 "adjustment."
-msgstr ""
-"Configure la '%(account)s' en la configuración de la compañía antes de "
-"procesar el ajuste."
-
-#. module: fnx_inventory_adjustment
-#. odoo-python
-#: code:addons/fnx_inventory_adjustment/models/res_company.py:0
-#, python-format
-msgid ""
-"The '%(account)s' must belong to the same company as the adjustment."
-msgstr ""
-"La '%(account)s' debe pertenecer a la misma compañía del ajuste."
+msgstr "La ubicación de origen '%(location)s' debe pertenecer a la misma compañía que el ajuste."
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
@@ -708,15 +1291,79 @@ msgstr "La ubicación de origen es obligatoria para los ajustes de cantidad."
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #, python-format
 msgid ""
-"No operation type found for warehouse '%(warehouse)s'. Check the warehouse "
-"configuration."
-msgstr ""
-"No se encontró un tipo de operación para el almacén '%(warehouse)s'. Revise "
-"la configuración del almacén."
+"The product '%(product)s' has more than one line in the adjustment. Remove "
+"the duplicated lines before importing."
+msgstr "El producto '%(product)s' tiene más de una línea en el ajuste. Elimine las líneas duplicadas antes de importar."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid "The product '%(product)s' is already included in the adjustment."
+msgstr "El producto '%(product)s' ya está incluido en el ajuste."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
+#, python-format
+msgid "The start date must be before the end date."
+msgstr "La fecha de inicio debe ser anterior a la fecha de fin."
 
 #. module: fnx_inventory_adjustment
 #. odoo-python
 #: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
 #, python-format
-msgid "No inventory adjustment location found for company '%s'."
-msgstr "No se encontró una ubicación de ajuste de inventario para la compañía '%s'."
+msgid ""
+"The transfer '%(picking)s' could not be validated automatically. Review the "
+"operation type configuration and try again."
+msgstr "No se pudo validar automáticamente la transferencia '%(picking)s'. Revise la configuración del tipo de operación y vuelva a intentarlo."
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
+#, python-format
+msgid "Time"
+msgstr "Hora"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_fnx_inventory_adjustment__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de la actividad excepcional del registro."
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment_line__product_uom_id
+msgid "Unit of Measure"
+msgstr "Unidad de Medida"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/models/fnx_inventory_adjustment.py:0
+#, python-format
+msgid ""
+"Upload an Excel file in the 'Excel File' field before importing, or enter "
+"the lines manually."
+msgstr "Cargue un archivo de Excel en el campo 'Archivo de Excel' antes de importar, o ingrese las líneas manualmente."
+
+#. module: fnx_inventory_adjustment
+#: model_terms:ir.ui.view,arch_db:fnx_inventory_adjustment.view_fnx_inventory_adjustment_form
+msgid "View Moves"
+msgstr "Ver movimientos"
+
+#. module: fnx_inventory_adjustment
+#. odoo-python
+#: code:addons/fnx_inventory_adjustment/wizards/fnx_inventory_adjustment_report_wizard.py:0
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__warehouse_id
+#, python-format
+msgid "Warehouse"
+msgstr "Almacén"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,field_description:fnx_inventory_adjustment.field_fnx_inventory_adjustment__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: fnx_inventory_adjustment
+#: model:ir.model.fields,help:fnx_inventory_adjustment.field_fnx_inventory_adjustment__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"

@@ -1,7 +1,7 @@
 {
     "name": "Fénix Inventory Adjustment",
-    "version": "17.0.0.0.3",
-    "depends": ["devolutions", "stock_account", "web_notify", "pf_branch_base", "mail"],
+    "version": "17.0.2.0.0",
+    "depends": ["stock_account", "web_notify", "mail"],
     "author": "FenixERP",
     "category": "Inventory",
     "license": "GPL-3",
