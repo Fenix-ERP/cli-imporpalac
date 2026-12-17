@@ -1,1 +1,2 @@
+from . import test_fnx_inventory_adjustment_account_mode
 from . import test_fnx_inventory_adjustment_lot

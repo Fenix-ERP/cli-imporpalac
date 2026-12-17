@@ -131,7 +131,13 @@
                                     />
                                     <field
                                         name="new_qty"
-                                        string="Moved Quantity"
+                                        string="Target Quantity"
+                                        column_invisible="parent.adjustment_type != 'cost_qty'"
+                                        readonly="parent_state in ['done', 'confirmed']"
+                                    />
+                                    <field
+                                        name="qty_var"
+                                        string="Variation of Quantity"
                                         column_invisible="parent.adjustment_type != 'cost_qty'"
                                         readonly="parent_state in ['done', 'confirmed']"
                                     />
@@ -181,6 +187,7 @@
                                                 name="lot_id"
                                                 invisible="parent.adjustment_type not in ('qty', 'cost_qty') or product_tracking != 'lot'"
                                                 readonly="parent_state in ['done', 'confirmed']"
+                                                domain="[('product_id','=',product_id)]"
                                             />
                                             <field
                                                 name="product_tracking"
@@ -188,35 +195,6 @@
                                             />
                                             <field name="currency_id" invisible="1" />
                                             <field name="parent_state" invisible="1" />
-                                        </group>
-                                        <group>
-                                            <field
-                                                name="system_qty"
-                                                invisible="parent.adjustment_type not in ('qty', 'cost_qty')"
-                                            />
-
-                                            <label
-                                                for="new_qty"
-                                                string="New Quantity"
-                                                invisible="parent.adjustment_type not in ('qty',)"
-                                            />
-
-                                            <label
-                                                for="new_qty"
-                                                string="Moved Quantity"
-                                                invisible="parent.adjustment_type not in ('cost_qty',)"
-                                            />
-
-
-                                            <field
-                                                name="new_qty"
-                                                readonly="parent_state in ['done', 'confirmed']"
-                                                invisible="parent.adjustment_type not in ('qty', 'cost_qty')"
-                                                nolabel="1"
-                                            />
-                                            <field name="product_uom_id" />
-                                        </group>
-                                        <group>
                                             <field
                                                 name="system_cost"
                                                 invisible="parent.adjustment_type not in ('cost', 'cost_qty')"
@@ -236,10 +214,46 @@
 
                                             <field
                                                 name="real_cost"
-                                                readonly="parent_state in ['done', 'confirmed']"
+                                                readonly="parent_state in ['done', 'confirmed'] or qty_var &lt;= 0"
                                                 invisible="parent.adjustment_type not in ('cost', 'cost_qty')"
                                                 nolabel="1"
                                             />
+                                        </group>
+                                        <group>
+                                            <field
+                                                name="system_qty"
+                                                invisible="parent.adjustment_type not in ('qty', 'cost_qty')"
+                                            />
+
+                                            <label
+                                                for="new_qty"
+                                                string="New Quantity"
+                                                invisible="parent.adjustment_type not in ('qty',)"
+                                            />
+
+                                            <label
+                                                for="new_qty"
+                                                string="Target Quantity"
+                                                invisible="parent.adjustment_type not in ('cost_qty',)"
+                                            />
+
+
+                                            <field
+                                                name="new_qty"
+                                                readonly="parent_state in ['done', 'confirmed']"
+                                                invisible="parent.adjustment_type not in ('qty', 'cost_qty')"
+                                                nolabel="1"
+                                            />
+                                            <field name="product_uom_id" />
+
+                                            <field
+                                                name="qty_var"
+                                                readonly="1"
+                                                invisible="parent.adjustment_type not in ('qty', 'cost_qty')"
+                                            />
+                                        </group>
+                                        <group>
+
                                             <field
                                                 name="account_move_ids"
                                                 widget="many2many_tags"
@@ -247,6 +261,20 @@
                                             />
                                         </group>
                                     </group>
+                                    <div
+                                        class="alert alert-info"
+                                        role="alert"
+                                        invisible="parent.adjustment_type not in ('qty', 'cost_qty')"
+                                    >
+                                        <i
+                                            class="fa fa-info-circle me-1"
+                                        /> The field <label
+                                            for="qty_var"
+                                        />shows how much quantity is going to be
+                                        moved. If it is negative, it will create a stock picking to
+                                        move the quantity out of the system. If it is positive, it
+                                        will create a stock picking to move the quantity into the
+                                        system. </div>
                                 </form>
 
                             </field>

@@ -5,6 +5,19 @@ from odoo.exceptions import UserError
 class ResCompany(models.Model):
     _inherit = "res.company"
 
+    fnx_inventory_adjustment_account_mode = fields.Selection(
+        [
+            ("company", "Company Accounts"),
+            ("product_category", "Product Category Expense Account"),
+        ],
+        string="Inventory Adjustment Account Mode",
+        default="company",
+        required=True,
+        help="Counterpart account source used when processing inventory "
+        "adjustments: the company gain/loss accounts or the expense account "
+        "configured on each product category.",
+    )
+
     fnx_inventory_adjustment_gain_account_id = fields.Many2one(
         "account.account",
         string="Inventory Adjustment Gain Account",

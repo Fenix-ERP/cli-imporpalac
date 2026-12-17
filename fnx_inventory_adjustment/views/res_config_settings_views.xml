@@ -12,9 +12,16 @@
                 position="inside"
             >
                 <setting
+                    id="fnx_inventory_adjustment_account_mode_setting"
+                    string="Inventory Adjustment Account Mode"
+                    help="Select whether inventory adjustments use the company gain/loss accounts or the expense account configured on each product category."
+                >
+                    <field name="fnx_inventory_adjustment_account_mode" />
+                </setting>
+                <setting
                     id="fnx_inventory_adjustment_gain_account_setting"
                     string="Inventory Adjustment Gain Account"
-                    help="Counterpart account used when an inventory adjustment increases the stock quantity or value."
+                    help="Counterpart account used when an inventory adjustment increases the stock quantity or value in Company Accounts mode."
                 >
                     <field
                         name="fnx_inventory_adjustment_gain_account_id"
@@ -24,7 +31,7 @@
                 <setting
                     id="fnx_inventory_adjustment_loss_account_setting"
                     string="Inventory Adjustment Loss Account"
-                    help="Counterpart account used when an inventory adjustment decreases the stock quantity or value."
+                    help="Counterpart account used when an inventory adjustment decreases the stock quantity or value in Company Accounts mode."
                 >
                     <field
                         name="fnx_inventory_adjustment_loss_account_id"

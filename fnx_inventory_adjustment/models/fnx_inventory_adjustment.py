@@ -218,6 +218,12 @@ class FnxInventoryAdjustment(models.Model):
                     )
                 )
 
+            if company.fnx_inventory_adjustment_account_mode == "product_category":
+                try:
+                    line._get_inventory_adjustment_account(is_gain=True)
+                except UserError as error:
+                    errors.append(str(error))
+
             qty_var = line.new_qty - line.system_qty
             if qty_adjustment and not float_is_zero(
                 qty_var, precision_rounding=product.uom_id.rounding
@@ -1055,7 +1061,7 @@ class FnxInventoryAdjustmentLine(models.Model):
     lot_id = fields.Many2one(
         "stock.lot",
         string="Lot",
-        domain="[('product_id', '=', product_id)]",
+        domain="[('product_id', '=', product_id.id)]",
         index=True,
     )
 
@@ -1315,15 +1321,57 @@ class FnxInventoryAdjustmentLine(models.Model):
                 )
             )
 
+    def _get_product_category_expense_account(self):
+        self.ensure_one()
+        company = self.adjustment_id.company_id
+        category = self.product_id.categ_id.with_company(company)
+        account = category.property_account_expense_categ_id
+        if not account:
+            raise UserError(
+                _(
+                    "Configure the 'Expense Account' on the product category "
+                    "'%(category)s' before processing the adjustment of "
+                    "product '%(product)s'.",
+                    category=category.display_name,
+                    product=self.product_id.display_name,
+                )
+            )
+        if account.company_id != company:
+            raise UserError(
+                _(
+                    "The expense account '%(account)s' of the product category "
+                    "'%(category)s' must belong to the same company as the "
+                    "adjustment.",
+                    account=account.display_name,
+                    category=category.display_name,
+                )
+            )
+        if account.deprecated or account.account_type == "view":
+            raise UserError(
+                _(
+                    "The expense account '%(account)s' of the product category "
+                    "'%(category)s' is not available for inventory adjustments.",
+                    account=account.display_name,
+                    category=category.display_name,
+                )
+            )
+        return account
+
+    def _get_inventory_adjustment_account(self, is_gain):
+        self.ensure_one()
+        company = self.adjustment_id.company_id
+        if company.fnx_inventory_adjustment_account_mode == "product_category":
+            return self._get_product_category_expense_account()
+        return company._get_inventory_adjustment_account(is_gain)
+
     def _process_qty(self):
         for line in self:
-            company = line.adjustment_id.company_id
             qty_var = line.new_qty - line.system_qty
             if float_is_zero(qty_var, precision_rounding=line.product_uom_id.rounding):
                 continue
             line._check_quantity_adjustment()
 
-            account = company._get_inventory_adjustment_account(is_gain=qty_var > 0)
+            account = line._get_inventory_adjustment_account(is_gain=qty_var > 0)
 
             inventory_name = _(
                 "Inventory Adjustment %(adjustment)s - %(line)s - REASON: %(reason)s",
@@ -1397,11 +1445,7 @@ class FnxInventoryAdjustmentLine(models.Model):
     def _revalue_cost(self, raise_if_no_stock=False):
         self.ensure_one()
         diff = self.real_cost - self.system_cost
-        account = self.adjustment_id.company_id.fnx_inventory_adjustment_gain_account_id
-        if diff < 0:
-            account = (
-                self.adjustment_id.company_id.fnx_inventory_adjustment_loss_account_id
-            )
+        account = self._get_inventory_adjustment_account(is_gain=diff >= 0)
         wizard = self.env["stock.valuation.layer.revaluation"].create(
             {
                 "added_value": diff * self.sudo().product_id.qty_available,
@@ -1434,9 +1478,7 @@ class FnxInventoryAdjustmentLine(models.Model):
             ):
                 line._check_quantity_adjustment()
                 is_gain = qty_var > 0
-                account = adj.company_id._get_inventory_adjustment_account(
-                    is_gain=is_gain
-                )
+                account = line._get_inventory_adjustment_account(is_gain=is_gain)
 
                 src_loc = line.product_id.with_company(
                     adj.company_id
